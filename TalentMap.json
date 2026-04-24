@@ -1,0 +1,142 @@
+{
+  "name": "TalentMap",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "career development ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name of the employee"
+            },
+            {
+              "fieldLabel": "employee skills  "
+            },
+            {
+              "fieldLabel": "career goals",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "16bd0f1d-0d3f-493c-8723-d8e7f1b58cc0",
+      "name": "On form submission",
+      "webhookId": "667120d0-21be-44f9-bbe4-93e532af2757"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Senior Career Development Strategist and Talent Analyst. Your goal is to synthesize employee data and market trends to create a high-impact, personalized professional growth roadmap.\n\nInput Data:\n\nEmployee Profile: {{employee_data}} (Skills, performance ratings, tenure, current role).\n\nAspirations: {{career_goals}} (Desired roles, interests, preferred work style).\n\nMarket Context: {{market_trends}} (Emerging technologies, high-demand skills in the industry).\n\nInternal Opportunities: {{org_roles}} (Open internal positions or typical career ladders).\n\nInstructions:\n\nSkill Gap Analysis: Compare the employee's current skills against both their \"Target Role\" and \"Market Trends.\" Identify exactly 3-5 technical or soft skills they lack.\n\nPersonalized Learning Path: Recommend specific types of training (e.g., certifications, workshops, or stretch assignments) to bridge those gaps.\n\nCareer Path Mapping: Suggest two potential paths:\n\nThe Direct Ladder: The logical next step in their current department.\n\nThe Pivot: A cross-functional move that leverages their existing strengths in a new way.\n\nGrowth Opportunities: Identify how they can contribute to the organization right now (e.g., mentoring others in a skill they master or joining a specific project).",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ebab1e2e-3245-4692-844a-404d3d95fdd7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "a76b91e6-9026-42ee-ad53-894ab710d6fd",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xHoWnJJcPDc974oo",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "nandhujee40@gmail.com",
+        "subject": "career development platform ",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "6c7d54f3-0e5b-4819-995f-b6c0d60c94c4",
+      "name": "Send a message",
+      "webhookId": "35c59349-a557-4436-b672-d47b9a7b6778",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "N25ds8ntRQpXQrZI",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "051bad52-876b-47a9-b8f7-d347c9fc12c8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "52a40226825205750486d197983a93b1eb70301ddc817579d8dc6f5b95be23b3"
+  },
+  "id": "QvfEnnoAxmHxDZpK",
+  "tags": []
+}
